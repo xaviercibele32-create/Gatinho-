@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Um carinho pra você ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow: hidden;
+      display: grid; place-items: center;
+      background: radial-gradient(ellipse at center, #17101d 0%, #08070b 58%, #020203 100%);
+      color: white; font-family: Arial, sans-serif;
+    }
+    .scene { width: min(92vw, 520px); text-align: center; position: relative; z-index: 1; }
+    .glow {
+      position: absolute; width: 80%; aspect-ratio: 1; left: 10%; top: 5%;
+      background: #e83b91; filter: blur(95px); opacity: .16; border-radius: 50%;
+      animation: breathe 3s ease-in-out infinite;
+    }
+    .cat-wrap {
+      position: relative; width: min(82vw, 410px); margin: 0 auto;
+      animation: float 4s ease-in-out infinite;
+    }
+    .cat {
+      display: block; width: 100%; height: auto; object-fit: contain;
+      filter: contrast(1.08) brightness(.9) drop-shadow(0 0 18px #f28bbd55);
+      -webkit-mask-image: radial-gradient(ellipse, #000 68%, transparent 100%);
+      mask-image: radial-gradient(ellipse, #000 68%, transparent 100%);
+    }
+    .heart {
+      position: absolute; left: 50%; top: 77%; transform: translate(-50%, -50%);
+      color: #ff5caa; font-size: clamp(36px, 9vw, 58px);
+      text-shadow: 0 0 10px #ff5caa, 0 0 28px #ff2b8d;
+      animation: pulse 1.15s ease-in-out infinite;
+    }
+    h1 {
+      margin: 12px 0 8px; font-size: clamp(22px, 5vw, 30px);
+      font-weight: 600; letter-spacing: 1px;
+      text-shadow: 0 0 16px #ff5caa88;
+    }
+    .sub { color: #d9cbd6; font-size: 14px; letter-spacing: 2px; }
+    .insta { margin-top: 22px; color: #ff65ad; font-size: 28px; }
+    .handle { margin-top: 5px; font-size: 12px; letter-spacing: 2px; color: #fff; }
+    .spark {
+      position: fixed; color: #ffc6e0; pointer-events: none;
+      text-shadow: 0 0 9px #ff6eae; animation: twinkle 2.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+    @keyframes pulse { 0%,100% { transform: translate(-50%,-50%) scale(.9) } 50% { transform: translate(-50%,-50%) scale(1.18) } }
+    @keyframes breathe { 0%,100% { opacity:.12; transform:scale(.9) } 50% { opacity:.25; transform:scale(1.08) } }
+    @keyframes twinkle { 0%,100% { opacity:.15; transform:scale(.7) rotate(0deg) } 50% { opacity:1; transform:scale(1.25) rotate(25deg) } }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <main class="scene">
+    <div class="cat-wrap">
+      <img class="cat" src="gatinho.png" alt="Gatinho fazendo um coração com as patinhas">
+      <div class="heart">♥</div>
+    </div>
+    <h1>Um carinho pra você</h1>
+    <div class="sub">feito com amor ❤️</div>
+    <div class="insta">◎</div>
+    <div class="handle">@SEU_INSTAGRAM</div>
+  </main>
+  <script>
+    // Brilhinhos espalhados pelo fundo
+    const symbols = ['✦', '·', '✧', '♡'];
+    for (let i = 0; i < 48; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.fontSize = (8 + Math.random() * 13) + 'px';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.animationDuration = (1.5 + Math.random() * 3) + 's';
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
